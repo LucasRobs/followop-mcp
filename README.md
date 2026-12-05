@@ -12,7 +12,7 @@ https://pay.followop.com.br/followop/mcp
 |---|---|
 | Transport | Streamable HTTP |
 | Auth | OAuth 2.1 with PKCE and dynamic client registration, or a `fop_` API key |
-| Tools | 110, all annotated (read-only, destructive, open-world). See [TOOLS.md](TOOLS.md) |
+| Tools | 110, all annotated: 44 read, 34 write, 32 sensitive write. See [TOOLS.md](TOOLS.md) |
 | No account yet | The public MCP `https://pay.followop.com.br/followop/mcp/public` opens a free trial |
 | Free trial | 7 days, no card |
 | Market | Brazil: phone numbers with country code 55, billing in BRL |
