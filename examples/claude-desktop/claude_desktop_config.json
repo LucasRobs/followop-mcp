@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "followop": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://pay.followop.com.br/followop/mcp",
+        "--header",
+        "Authorization: Bearer fop_YOUR_KEY"
+      ]
+    }
+  }
+}

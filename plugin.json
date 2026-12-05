@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "followop",
+  "version": "1.8.0",
+  "description": "WhatsApp sales automation for businesses in Brazil: CRM, follow-up sequences, Meta official API templates, an AI agent answering on WhatsApp, group reminders and payment gateway funnels, run from ChatGPT.",
+  "author": {
+    "name": "Followop",
+    "url": "https://www.followop.com.br"
+  },
+  "homepage": "https://www.followop.com.br/en/for-agents",
+  "keywords": ["whatsapp", "crm", "sales", "follow-up", "brazil", "meta", "templates", "leads", "hotmart", "kiwify"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Followop",
+        "shortDescription": "WhatsApp sales CRM for Brazil",
+        "longDescription": "Followop is a WhatsApp sales platform built in Brazil for businesses that sell over WhatsApp: course creators, mentors, consultants and service providers.\n\nWith Followop connected, ChatGPT can set up the AI agent that answers leads on WhatsApp, build follow-up sequences that stop when the lead replies, create Meta official API templates, prepare broadcast campaigns, connect Hotmart, Kiwify, Eduzz and Stripe events to recover abandoned carts and unpaid Pix, configure WhatsApp group reminders, and work the CRM: boards, lead cards with notes and tasks, Google Meet calls with AI summaries and the bowtie funnel.\n\nThe owner keeps the steps that need their hand: typing the WhatsApp pairing code, the Meta signup and paying for a plan through the link ChatGPT hands over. ChatGPT never pays.\n\nNo account yet? The Followop sign-in screen creates one on the spot with a 7-day free trial and no card. Followop serves the Brazilian market today: Brazilian phone numbers, billing in BRL and a dashboard in Portuguese.",
+        "developerName": "Followop",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://www.followop.com.br/en/for-agents",
+        "privacyPolicyURL": "https://www.followop.com.br/politica-de-privacidade",
+        "termsOfServiceURL": "https://www.followop.com.br/termos-de-uso",
+        "supportURL": "https://wa.me/5588997189036",
+        "defaultPrompt": [
+          "Show my Followop account and my connected WhatsApp numbers",
+          "Build an abandoned cart follow-up for my Kiwify product",
+          "Which leads in my sales board are stuck for more than 3 days?"
+        ],
+        "brandColor": "#00AF6B",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "publication": {
+        "countries": ["BR"]
+      }
+    }
+  }
+}

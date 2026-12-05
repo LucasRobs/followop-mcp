@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "followop": {
+      "url": "https://pay.followop.com.br/followop/mcp",
+      "headers": { "Authorization": "Bearer fop_YOUR_KEY" }
+    }
+  }
+}

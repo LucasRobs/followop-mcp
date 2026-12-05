@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "followop": {
+      "type": "http",
+      "url": "https://pay.followop.com.br/followop/mcp"
+    }
+  }
+}

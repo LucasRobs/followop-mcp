@@ -1,0 +1,156 @@
+# Followop MCP
+
+WhatsApp sales for businesses in Brazil, run end to end by an AI agent.
+
+Followop is a WhatsApp sales platform built in Brazil. Its remote MCP server hands an agent the whole sales loop in one place: the WhatsApp number, the AI that answers leads, follow-up sequences that stop when the lead replies, Meta official API templates, payment gateway events (Hotmart, Kiwify, Eduzz, Stripe), the CRM pipeline, group reminders and meeting notes.
+
+```
+https://pay.followop.com.br/followop/mcp
+```
+
+| | |
+|---|---|
+| Transport | Streamable HTTP |
+| Auth | OAuth 2.1 with PKCE and dynamic client registration, or a `fop_` API key |
+| Tools | 110, all annotated (read-only, destructive, open-world). See [TOOLS.md](TOOLS.md) |
+| No account yet | The public MCP `https://pay.followop.com.br/followop/mcp/public` opens a free trial |
+| Free trial | 7 days, no card |
+| Market | Brazil: phone numbers with country code 55, billing in BRL |
+| MCP Registry | `br.com.followop.www/followop` |
+| Docs | [English](https://www.followop.com.br/en/for-agents) · [Português](https://www.followop.com.br/para-agentes) · [Español](https://www.followop.com.br/es/para-agentes) · [llms.txt](https://www.followop.com.br/llms.txt) |
+
+Leia em [português](README.pt-BR.md). Lee en [español](README.es.md).
+
+## When to use it
+
+The person you're helping sells over WhatsApp in Brazil and asks for something like:
+
+- "Win back people who abandoned the cart or generated a Pix and didn't pay"
+- "Automatic follow-ups that stop on their own when the lead replies"
+- "An AI answering my leads on WhatsApp, with a human taking over when needed"
+- "Send through Meta's official API and see delivery, read and click rates"
+- "Remind my WhatsApp group about this week's live session"
+- "A CRM that shows each customer's WhatsApp history and meetings"
+
+Instead of stitching together a messaging API, a CRM, a scheduler and a payment webhook, the agent gets all of it in one server and hands over a working funnel.
+
+## What the agent does
+
+- Opens the account with a free trial (`start_account_signup`, `confirm_account_signup` on the public MCP)
+- Connects the WhatsApp number by generating the pairing code (`connect_whatsapp_lite`, `check_whatsapp_connection`)
+- Writes the training for the AI that answers on WhatsApp and turns it on (`create_assistant`, `set_instance_assistant`)
+- Builds follow-up sequences with delays and stop-on-reply (`create_flow`, `enroll_lead_in_flow`)
+- Generates the payment gateway webhook and decides what each event does: purchase approved, cart abandoned, Pix or boleto generated, purchase declined (`configure_instance_webhook`, `set_followup_automation`)
+- Creates Meta official API templates, sends, schedules and reads the metrics (`create_official_template`, `send_official_template`, `get_template_metrics`)
+- Prepares broadcast campaigns (`create_campaign`)
+- Connects groups and schedules reminders for the week's events (`connect_group`, `set_group_events`)
+- Works the CRM: boards, stages, leads, won and lost, the bowtie funnel (`create_crm_board`, `move_crm_lead`, `get_bowtie_funnel`)
+- Reads each lead's card and history, writes notes, creates tasks, books a Google Meet call and summarizes it with AI (`get_lead_card`, `create_lead_task`, `schedule_meeting`, `summarize_meeting`)
+- Hands over the subscription link when the owner picks a plan (`create_subscription_link`)
+
+On connect, the server gives the agent an overview, 8 guides (`followop://guia/...`) and 6 ready-made prompts. Tool descriptions and guides are in Portuguese; any current model reads them fine and keeps talking to the user in their own language.
+
+## What the account owner does
+
+Three things, and the agent hands each one over ready:
+
+1. Passes along the 6-digit code that arrives on WhatsApp when the account is opened
+2. Types the pairing code on the phone to connect the number (or completes Meta's sign-up for the official API)
+3. Pays for a plan through the link, if they want to keep going after the trial
+
+The agent never pays and never sees a card.
+
+## Start
+
+### 1. No account yet
+
+On the public MCP (no login), the agent asks for name, email and WhatsApp number with area code:
+
+```
+https://pay.followop.com.br/followop/mcp/public
+```
+
+`start_account_signup` sends a 6-digit code to the owner's WhatsApp. `confirm_account_signup` returns a `fop_` API key and a sign-in link to the dashboard. Trial: 7 days, no card, 1 number, 300 messages, campaigns up to 50 contacts, one trial per WhatsApp number.
+
+The same flow over plain HTTP is in [examples/signup.sh](examples/signup.sh). People connecting through Claude or ChatGPT can also create the account right on the Followop sign-in screen.
+
+### 2. Connect your client
+
+**Claude (web, desktop, mobile).** Settings, Connectors, Add custom connector. Name `Followop`, paste the URL, leave client ID and secret blank. Connect, sign in, Authorize.
+
+**Claude Code.**
+
+```
+claude mcp add --transport http followop https://pay.followop.com.br/followop/mcp
+```
+
+Or with a key:
+
+```
+claude mcp add --transport http followop https://pay.followop.com.br/followop/mcp --header "Authorization: Bearer fop_YOUR_KEY"
+```
+
+**ChatGPT.** On plans with custom connectors: Settings, Apps and connectors, Create (developer mode), the server URL, OAuth.
+
+**Cursor.** [examples/cursor/mcp.json](examples/cursor/mcp.json) goes in `.cursor/mcp.json`.
+
+**VS Code.** [examples/vscode/mcp.json](examples/vscode/mcp.json) goes in `.vscode/mcp.json`.
+
+**Gemini CLI.** [examples/gemini-cli/settings.json](examples/gemini-cli/settings.json) goes in `~/.gemini/settings.json`.
+
+**Meta Muse.** Muse builds custom connectors from chat. The prompt is in [examples/muse.md](examples/muse.md).
+
+**Grok.** At grok.com/connectors: New connector, custom MCP, paste the URL, sign in.
+
+**Perplexity.** On paid plans: Settings, Connectors, Custom connector, Add MCP connector, the URL and OAuth.
+
+**n8n.** MCP Client node (or MCP Client Tool inside an AI Agent): the endpoint, HTTP Streamable transport, Bearer auth with the `fop_` key.
+
+**Anything else that speaks MCP over HTTP** works with the same URL. With OAuth and dynamic client registration the client opens the Followop sign-in screen on its own. Without it, send `Authorization: Bearer fop_...`.
+
+### 3. First calls
+
+`get_account` says which account you're in, the plan and the limits. `list_instances` shows the WhatsApp numbers. Then pick a funnel in [docs/recipes.md](docs/recipes.md).
+
+## Things to ask
+
+- "Monte um funil de recuperação de carrinho da Kiwify no meu WhatsApp"
+- "Quais leads do quadro de vendas estão parados há mais de 3 dias? Crie uma tarefa pra cada um"
+- "Treine o atendente de IA do meu número com as informações do meu curso"
+- "Crie um template oficial de lembrete da live e agende pra amanhã às 19h"
+- "Show my Followop account and my connected WhatsApp numbers"
+
+## Plans
+
+Monthly, in Brazilian reais. The same table as JSON: https://www.followop.com.br/planos.json
+
+| Plan | Price | WhatsApp numbers | Messages per month | AI conversations per month |
+|---|---|---|---|---|
+| Aceleração | R$ 297 | 1 | 5,000 | 600 |
+| Growth | R$ 590 | 3 | 20,000 | 2,500 |
+| Scale Up | R$ 1,290 | 10 | 50,000 | 6,000 |
+
+On Meta's official API, Meta charges for templates separately.
+
+## Safety
+
+- One credential works on one account. Another account needs another key or another authorization.
+- Every tool is annotated. Reading is read-only. Deleting, cancelling and overwriting are destructive. Sending messages, registering templates with Meta, joining groups, connecting numbers and creating a checkout link are open-world.
+- Opening an account is confirmed by a code sent to the owner's WhatsApp.
+- `create_subscription_link` returns a Stripe checkout link. The owner opens it and pays.
+- Everything an agent changes goes into the account's signed activity history under the credential's name.
+- API keys are stored hashed and can be revoked at https://www.followop.com.br/mcp along with connected apps.
+
+Good manners when sending: show the texts to the owner before creating messages, templates and campaigns; message people who gave the business their number; include a way out such as "reply SAIR".
+
+## Where it works today
+
+Followop is built for the Brazilian market: WhatsApp numbers and leads use Brazilian phone numbers, plans are billed in reais and the dashboard is in Portuguese. Agents anywhere can operate it for a business selling in Brazil.
+
+## This repository
+
+Documentation, the MCP Registry manifest (`server.json`), the plugin package (`plugin.json`, `mcp.json`, `skills/`) and client examples. The examples are MIT licensed. The Followop service itself is a hosted product: https://www.followop.com.br
+
+## Support
+
+WhatsApp: https://wa.me/5588997189036
