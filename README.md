@@ -2,7 +2,7 @@
 
 WhatsApp sales for businesses in Brazil, run end to end by an AI agent.
 
-[![TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lucasrobs-followop-mcp-d7cb2b0f/badge.svg)](https://tensorblock.co/mcp/servers/github-lucasrobs-followop-mcp-d7cb2b0f)
+[![TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lucasrobs-followop-mcp-d7cb2b0f/badge.svg)](https://tensorblock.co/mcp/servers/github-lucasrobs-followop-mcp-d7cb2b0f) [![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers)
 
 Followop is a WhatsApp sales platform built in Brazil. Its remote MCP server hands an agent the whole sales loop in one place: the WhatsApp number, the AI that answers leads, follow-up sequences that stop when the lead replies, Meta official API templates, payment gateway events (Hotmart, Kiwify, Eduzz, Stripe), the CRM pipeline, group reminders and meeting notes.
 
