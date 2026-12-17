@@ -11,7 +11,7 @@ https://pay.followop.com.br/followop/mcp
 - **Entrada:** OAuth (Claude, ChatGPT e outros) ou chave de API `fop_`
 - **Ferramentas:** 110, todas anotadas. Lista em [TOOLS.md](TOOLS.md)
 - **Ainda sem conta:** o MCP público `https://pay.followop.com.br/followop/mcp/public` abre o teste grátis
-- **Teste grátis:** 7 dias, sem cartão, 1 número, 300 mensagens, campanha de até 50 contatos
+- **Teste grátis:** 14 dias, sem cartão, 1 número, 300 mensagens, campanha de até 50 contatos
 - **Documentação:** https://www.followop.com.br/para-agentes
 
 ## O que o agente faz
@@ -34,11 +34,11 @@ Exemplos prontos na pasta [examples](examples). Pra Meta Muse, o texto pra colar
 
 ## Planos
 
-| Plano | Preço por mês | Números | Mensagens | Atendimentos da IA |
-|---|---|---|---|---|
-| Aceleração | R$ 297 | 1 | 5.000 | 600 |
-| Growth | R$ 590 | 3 | 20.000 | 2.500 |
-| Scale Up | R$ 1.290 | 10 | 50.000 | 6.000 |
+| Plano | Preço por mês | Números | Mensagens | Atendimentos da IA | Quadros no CRM |
+|---|---|---|---|---|---|
+| Aceleração | R$ 297 | 1 | 5.000 | 600 | 1 |
+| Growth | R$ 590 | 3 | 20.000 | 2.500 | 2 |
+| Scale Up | R$ 1.290 | 10 | 50.000 | 6.000 | até 12 |
 
 Detalhes em https://www.followop.com.br/precos
 

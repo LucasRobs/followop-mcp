@@ -11,7 +11,7 @@ https://pay.followop.com.br/followop/mcp
 - **Acceso:** OAuth (Claude, ChatGPT y otros) o clave de API `fop_`
 - **Herramientas:** 110, todas anotadas. Lista en [TOOLS.md](TOOLS.md)
 - **Sin cuenta todavía:** el MCP público `https://pay.followop.com.br/followop/mcp/public` abre la prueba gratis
-- **Prueba gratis:** 7 días, sin tarjeta, 1 número, 300 mensajes, campañas de hasta 50 contactos
+- **Prueba gratis:** 14 días, sin tarjeta, 1 número, 300 mensajes, campañas de hasta 50 contactos
 - **Documentación:** https://www.followop.com.br/es/para-agentes
 
 ## Qué hace el agente

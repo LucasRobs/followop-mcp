@@ -16,7 +16,7 @@ https://pay.followop.com.br/followop/mcp
 | Auth | OAuth 2.1 with PKCE and dynamic client registration, or a `fop_` API key |
 | Tools | 110, all annotated: 44 read, 34 write, 32 sensitive write. See [TOOLS.md](TOOLS.md) |
 | No account yet | The public MCP `https://pay.followop.com.br/followop/mcp/public` opens a free trial |
-| Free trial | 7 days, no card |
+| Free trial | 14 days, no card |
 | Market | Brazil: phone numbers with country code 55, billing in BRL |
 | MCP Registry | `br.com.followop.www/followop` |
 | Docs | [English](https://www.followop.com.br/en/for-agents) · [Português](https://www.followop.com.br/para-agentes) · [Español](https://www.followop.com.br/es/para-agentes) · [llms.txt](https://www.followop.com.br/llms.txt) |
@@ -42,7 +42,7 @@ Instead of stitching together a messaging API, a CRM, a scheduler and a payment 
 - Connects the WhatsApp number by generating the pairing code (`connect_whatsapp_lite`, `check_whatsapp_connection`)
 - Writes the training for the AI that answers on WhatsApp and turns it on (`create_assistant`, `set_instance_assistant`)
 - Builds follow-up sequences with delays and stop-on-reply (`create_flow`, `enroll_lead_in_flow`)
-- Generates the payment gateway webhook and decides what each event does: purchase approved, cart abandoned, Pix or boleto generated, purchase declined (`configure_instance_webhook`, `set_followup_automation`)
+- Generates the payment gateway webhook and decides what each event does: purchase approved, cart abandoned, Pix or boleto generated, purchase declined, refund requested (`configure_instance_webhook`, `set_followup_automation`)
 - Creates Meta official API templates, sends, schedules and reads the metrics (`create_official_template`, `send_official_template`, `get_template_metrics`)
 - Prepares broadcast campaigns (`create_campaign`)
 - Connects groups and schedules reminders for the week's events (`connect_group`, `set_group_events`)
@@ -72,7 +72,7 @@ On the public MCP (no login), the agent asks for name, email and WhatsApp number
 https://pay.followop.com.br/followop/mcp/public
 ```
 
-`start_account_signup` sends a 6-digit code to the owner's WhatsApp. `confirm_account_signup` returns a `fop_` API key and a sign-in link to the dashboard. Trial: 7 days, no card, 1 number, 300 messages, campaigns up to 50 contacts, one trial per WhatsApp number.
+`start_account_signup` sends a 6-digit code to the owner's WhatsApp. `confirm_account_signup` returns a `fop_` API key and a sign-in link to the dashboard. Trial: 14 days, no card, 1 number, 300 messages, campaigns up to 50 contacts, one trial per WhatsApp number.
 
 The same flow over plain HTTP is in [examples/signup.sh](examples/signup.sh). People connecting through Claude or ChatGPT can also create the account right on the Followop sign-in screen.
 
@@ -126,11 +126,11 @@ claude mcp add --transport http followop https://pay.followop.com.br/followop/mc
 
 Monthly, in Brazilian reais. The same table as JSON: https://www.followop.com.br/planos.json
 
-| Plan | Price | WhatsApp numbers | Messages per month | AI conversations per month |
-|---|---|---|---|---|
-| Aceleração | R$ 297 | 1 | 5,000 | 600 |
-| Growth | R$ 590 | 3 | 20,000 | 2,500 |
-| Scale Up | R$ 1,290 | 10 | 50,000 | 6,000 |
+| Plan | Price | WhatsApp numbers | Messages per month | AI conversations per month | CRM boards |
+|---|---|---|---|---|---|
+| Aceleração | R$ 297 | 1 | 5,000 | 600 | 1 |
+| Growth | R$ 590 | 3 | 20,000 | 2,500 | 2 |
+| Scale Up | R$ 1,290 | 10 | 50,000 | 6,000 | up to 12 |
 
 On Meta's official API, Meta charges for templates separately.
 

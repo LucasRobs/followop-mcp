@@ -3,8 +3,12 @@
   "name": "br.com.followop.www/followop",
   "title": "Followop",
   "description": "WhatsApp sales automation for Brazilian businesses: CRM, follow-ups, Meta templates, AI agent.",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "websiteUrl": "https://www.followop.com.br/en/for-agents",
+  "repository": {
+    "url": "https://github.com/LucasRobs/followop-mcp",
+    "source": "github"
+  },
   "remotes": [
     {
       "type": "streamable-http",

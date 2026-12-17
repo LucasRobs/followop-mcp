@@ -1,6 +1,6 @@
 # Followop MCP tools (110)
 
-Server: `https://pay.followop.com.br/followop/mcp` (version 1.8.0). Titles are shown as the server returns them, in Portuguese.
+Server: `https://pay.followop.com.br/followop/mcp` (version 1.8.1). Titles are shown as the server returns them, in Portuguese.
 
 ## How tools are classified
 
@@ -227,7 +227,8 @@ The public server `https://pay.followop.com.br/followop/mcp/public` (no login) h
 ## Errors, limits and status
 
 - A tool that fails returns `isError: true` with a message that says what to do next (for example which plan fits, or how many trial messages are left).
-- Accounts on the free trial: 1 WhatsApp number, 300 messages in total, campaigns up to 50 contacts, 7 days.
+- Accounts on the free trial: 1 WhatsApp number, 300 messages in total, campaigns up to 50 contacts, 14 days.
+- CRM boards per plan: 1 on Aceleração, 2 on Growth (sales and post-sale), up to 12 on Scale Up. `list_plans` shows it.
 - Plan limits (numbers, messages and AI conversations per month) are in `get_account`.
 - Sign-up is rate limited per phone number and per IP address. Codes expire in 15 minutes.
 - `create_campaign` prepares a broadcast; the owner starts it in the dashboard.
