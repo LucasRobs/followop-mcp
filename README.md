@@ -15,6 +15,8 @@ https://pay.followop.com.br/followop/mcp
 | Transport | Streamable HTTP |
 | Auth | OAuth 2.1 with PKCE and dynamic client registration, or a `fop_` API key |
 | Tools | 110, all annotated: 44 read, 34 write, 32 sensitive write. See [TOOLS.md](TOOLS.md) |
+| Core set | `https://pay.followop.com.br/followop/mcp/core`: 30 day-to-day sales tools, same account and sign-in, for clients that work better with a short tool list |
+| Read-only access | A read-only API key, the OAuth scope `followop.read`, or the owner's choice on the authorization screen. The connection gets the 44 read tools and nothing else |
 | No account yet | The public MCP `https://pay.followop.com.br/followop/mcp/public` opens a free trial |
 | Free trial | 14 days, no card |
 | Market | Brazil: phone numbers with country code 55, billing in BRL |
@@ -92,7 +94,7 @@ Or with a key:
 claude mcp add --transport http followop https://pay.followop.com.br/followop/mcp --header "Authorization: Bearer fop_YOUR_KEY"
 ```
 
-**ChatGPT.** On plans with custom connectors: Settings, Apps and connectors, Create (developer mode), the server URL, OAuth.
+**ChatGPT.** On plans with custom connectors: Settings, Apps and connectors, Create (developer mode), the server URL, OAuth. ChatGPT works better with a short tool list, so use the core set here: `https://pay.followop.com.br/followop/mcp/core`.
 
 **Cursor.** [examples/cursor/mcp.json](examples/cursor/mcp.json) goes in `.cursor/mcp.json`.
 
@@ -110,7 +112,19 @@ claude mcp add --transport http followop https://pay.followop.com.br/followop/mc
 
 **Anything else that speaks MCP over HTTP** works with the same URL. With OAuth and dynamic client registration the client opens the Followop sign-in screen on its own. Without it, send `Authorization: Bearer fop_...`.
 
-### 3. First calls
+### 3. Read-only access and the core set
+
+Both are optional and work with any client above.
+
+**Read-only.** For an agent that should only look: reports, pipeline reviews, audits. The connection receives the 44 read tools and no tool that writes, sends or deletes. Three ways to get it:
+
+- Create the API key with the "Somente leitura" (read-only) box ticked at https://www.followop.com.br/mcp
+- In an OAuth client you build, ask for the scope `followop.read` instead of `followop`
+- On the Followop authorization screen, the owner picks "Somente leitura", even when the app asked for full access
+
+**Core set.** `https://pay.followop.com.br/followop/mcp/core` is the same server with 30 tools for day-to-day sales: finding a lead, reading the card and the conversation, answering, scheduling a message, putting the lead in a sequence, moving it in the CRM, notes and tasks, plus the account, the number and the subscription link. The credential is the same as on the full endpoint. Building a funnel, training the AI, templates, campaigns, forms, groups and meetings stay on the full endpoint. The list is in [TOOLS.md](TOOLS.md).
+
+### 4. First calls
 
 `get_account` says which account you're in, the plan and the limits. `list_instances` shows the WhatsApp numbers. Then pick a funnel in [docs/recipes.md](docs/recipes.md).
 
@@ -137,6 +151,7 @@ On Meta's official API, Meta charges for templates separately.
 ## Safety
 
 - One credential works on one account. Another account needs another key or another authorization.
+- The owner can give an agent read-only access: the connection then has no tool that writes, sends or deletes.
 - Every tool is annotated. Reading is read-only. Deleting, cancelling and overwriting are destructive. Sending messages, registering templates with Meta, joining groups, connecting numbers and creating a checkout link are open-world.
 - Opening an account is confirmed by a code sent to the owner's WhatsApp.
 - `create_subscription_link` returns a Stripe checkout link. The owner opens it and pays.
@@ -151,7 +166,7 @@ Followop is built for the Brazilian market: WhatsApp numbers and leads use Brazi
 
 ## This repository
 
-Documentation, the MCP Registry manifest (`server.json`), the plugin package (`plugin.json`, `mcp.json`, `skills/`) and client examples. The examples are MIT licensed. The Followop service itself is a hosted product: https://www.followop.com.br
+Documentation, the MCP Registry manifest (`server.json`), the ChatGPT plugin package (`plugin.json`, `mcp.json`, `skills/`, on the core set) and client examples. The examples are MIT licensed. The Followop service itself is a hosted product: https://www.followop.com.br
 
 ## Support
 

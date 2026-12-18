@@ -10,6 +10,8 @@ https://pay.followop.com.br/followop/mcp
 
 - **Entrada:** OAuth (Claude, ChatGPT e outros) ou chave de API `fop_`
 - **Ferramentas:** 110, todas anotadas. Lista em [TOOLS.md](TOOLS.md)
+- **Conjunto essencial:** `https://pay.followop.com.br/followop/mcp/core` traz 30 ferramentas do dia a dia de vendas, com a mesma conta e a mesma entrada. É o endereço pra clientes que trabalham melhor com poucas ferramentas, como o ChatGPT
+- **Somente leitura:** chave criada como somente leitura no painel, aplicativo que pede o escopo `followop.read`, ou o dono escolhendo Somente leitura na tela de autorização. A conexão recebe só as 44 ferramentas de consulta
 - **Ainda sem conta:** o MCP público `https://pay.followop.com.br/followop/mcp/public` abre o teste grátis
 - **Teste grátis:** 14 dias, sem cartão, 1 número, 300 mensagens, campanha de até 50 contatos
 - **Documentação:** https://www.followop.com.br/para-agentes

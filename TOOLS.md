@@ -1,6 +1,6 @@
 # Followop MCP tools (110)
 
-Server: `https://pay.followop.com.br/followop/mcp` (version 1.8.1). Titles are shown as the server returns them, in Portuguese.
+Server: `https://pay.followop.com.br/followop/mcp` (version 1.9.0). Titles are shown as the server returns them, in Portuguese.
 
 ## How tools are classified
 
@@ -13,6 +13,31 @@ Every tool carries MCP annotations (`readOnlyHint`, `destructiveHint`, `idempote
 No tool moves money. `create_subscription_link` returns a Stripe checkout link for a Followop plan; the account owner opens it and pays.
 
 The public server `https://pay.followop.com.br/followop/mcp/public` (no login) has 4 more: `about_followop` and `list_plans` (Read), `start_account_signup` (Sensitive write: sends a 6-digit code to the owner's WhatsApp) and `confirm_account_signup` (Write: creates the trial account).
+
+## Read-only access and the core set
+
+Since version 1.9.0 the same server can hand out fewer tools, in two ways that add up. A tool that is left out is not registered: it does not show in `tools/list` and calling it by name answers that it does not exist.
+
+**Read-only access.** The credential only receives the 44 Read tools. Three ways to get it:
+
+- an API key created with the "Somente leitura" (read-only) box ticked in the dashboard, at https://www.followop.com.br/mcp
+- an app that asks for the OAuth scope `followop.read` instead of `followop`
+- the owner picking "Somente leitura" on the authorization screen, even when the app asked for full access
+
+`get_account` returns `credential.access` (`read` or `full`).
+
+**Core set.** `https://pay.followop.com.br/followop/mcp/core` is the same server, same account and same credential, with 30 tools for day-to-day sales. It is meant for clients that work better with a short tool list, such as ChatGPT. Building a funnel, training the AI, creating templates, campaigns, forms, groups and meetings stay on the full endpoint.
+
+| Area | Core tools |
+|---|---|
+| Account and number | `get_account`, `list_plans`, `create_subscription_link`, `list_instances`, `connect_whatsapp_lite`, `check_whatsapp_connection` |
+| Leads and CRM | `search_crm_leads`, `get_lead_card`, `get_lead_timeline`, `create_crm_lead`, `update_crm_lead`, `move_crm_lead`, `set_crm_lead_outcome`, `list_crm_boards`, `list_crm_stages`, `get_bowtie_funnel` |
+| Notes and tasks | `add_lead_note`, `create_lead_task`, `list_tasks` |
+| Conversations and messages | `list_conversations`, `get_conversation`, `send_message`, `schedule_message` |
+| Follow-up | `list_flows`, `enroll_lead_in_flow`, `get_lead_followup`, `cancel_lead_followups`, `set_lead_ai_paused` |
+| Official API templates | `list_official_templates`, `send_official_template` |
+
+Of the 30, 15 are Read, 7 Write and 8 Sensitive write. A read-only credential on the core endpoint gets the 15 Read ones.
 
 ## Account, plans and subscription link
 

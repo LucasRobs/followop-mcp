@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "followop",
-  "version": "1.8.1",
-  "description": "WhatsApp sales automation for businesses in Brazil: CRM, follow-up sequences, Meta official API templates, an AI agent answering on WhatsApp, group reminders and payment gateway funnels, run from ChatGPT.",
+  "version": "1.9.0",
+  "description": "WhatsApp sales for businesses in Brazil, from ChatGPT: work leads in the CRM, read and answer WhatsApp conversations, schedule messages, put leads in follow-up sequences and send Meta official API templates.",
   "author": {
     "name": "Followop",
     "url": "https://www.followop.com.br"
@@ -14,7 +14,7 @@
       "interface": {
         "displayName": "Followop",
         "shortDescription": "WhatsApp sales CRM for Brazil",
-        "longDescription": "Followop is a WhatsApp sales platform built in Brazil for businesses that sell over WhatsApp: course creators, mentors, consultants and service providers.\n\nWith Followop connected, ChatGPT can set up the AI agent that answers leads on WhatsApp, build follow-up sequences that stop when the lead replies, create Meta official API templates, prepare broadcast campaigns, connect Hotmart, Kiwify, Eduzz and Stripe events to recover abandoned carts and unpaid Pix, configure WhatsApp group reminders, and work the CRM: boards, lead cards with notes and tasks, Google Meet calls with AI summaries and the bowtie funnel.\n\nThe owner keeps the steps that need their hand: typing the WhatsApp pairing code, the Meta signup and paying for a plan through the link ChatGPT hands over. ChatGPT never pays.\n\nNo account yet? The Followop sign-in screen creates one on the spot with a 14-day free trial and no card. Followop serves the Brazilian market today: Brazilian phone numbers, billing in BRL and a dashboard in Portuguese.",
+        "longDescription": "Followop is a WhatsApp sales platform built in Brazil for businesses that sell over WhatsApp: course creators, mentors, consultants and service providers.\n\nWith Followop connected, ChatGPT handles the day-to-day of sales: it finds a lead, reads the card and the WhatsApp history, answers or schedules a message, puts the lead in a follow-up sequence or stops it, pauses the AI agent for that lead, moves the lead through the CRM boards, closes it as won or lost, writes notes and tasks, sends approved Meta official API templates and shows the bowtie funnel, the account and the plan.\n\nThis app uses Followop's core set of 30 tools. Building funnels, training the AI agent that answers on WhatsApp, creating templates, broadcasts, forms, group reminders and meetings are done in the Followop dashboard or through Followop's full MCP server.\n\nThe owner keeps the steps that need their hand: typing the WhatsApp pairing code and paying for a plan through the link ChatGPT hands over. ChatGPT never pays. The owner can also authorize ChatGPT as read-only.\n\nNo account yet? The Followop sign-in screen creates one on the spot with a 14-day free trial and no card. Followop serves the Brazilian market today: Brazilian phone numbers, billing in BRL and a dashboard in Portuguese.",
         "developerName": "Followop",
         "category": "Productivity",
         "capabilities": ["Read", "Write"],
@@ -24,7 +24,7 @@
         "supportURL": "https://wa.me/5588997189036",
         "defaultPrompt": [
           "Show my Followop account and my connected WhatsApp numbers",
-          "Build an abandoned cart follow-up for my Kiwify product",
+          "Summarize my latest WhatsApp conversations and tell me who is waiting for a reply",
           "Which leads in my sales board are stuck for more than 3 days?"
         ],
         "brandColor": "#00AF6B",

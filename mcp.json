@@ -3,7 +3,7 @@
   "mcpServers": {
     "followop": {
       "type": "streamable-http",
-      "url": "https://pay.followop.com.br/followop/mcp",
+      "url": "https://pay.followop.com.br/followop/mcp/core",
       "extensions": {
         "com.openai": {
           "auth": {
